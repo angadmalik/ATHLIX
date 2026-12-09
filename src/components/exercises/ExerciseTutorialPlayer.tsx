@@ -52,8 +52,8 @@ function ExerciseFigure({ motion, slug }: { motion: Motion; slug: string }) {
   const isBand = motion === "band" || motion === "press" || motion === "row";
   const hasCones = ["split-step-shuttle-reaction", "tempo-interval-shuttle", "multi-angle-badminton-lunge"].includes(slug);
   const hasBox = slug === "countermovement-box-jump" || slug === "depth-drop-landing";
-  const hasDumbbell = ["goblet-squat-tempo", "single-leg-rdl", "bulgarian-split-squat"].includes(slug);
   const hasMat = ["worlds-greatest-stretch", "nordic-eccentric-bridge", "dead-bug-core-brace", "hip-90-90-switch"].includes(slug);
+  const hasHandWeight = slug === "single-leg-rdl" || slug === "bulgarian-split-squat" || slug === "kettlebell-swing-hinge";
 
   return (
     <svg
@@ -72,6 +72,15 @@ function ExerciseFigure({ motion, slug }: { motion: Motion; slug: string }) {
           <stop stopColor="#C6FF3D" stopOpacity=".2" />
           <stop offset="1" stopColor="#C6FF3D" stopOpacity="0" />
         </radialGradient>
+        <linearGradient id="athlix-training-top" x1="178" y1="88" x2="228" y2="151" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#59636b" />
+          <stop offset=".48" stopColor="#30363b" />
+          <stop offset="1" stopColor="#20252b" />
+        </linearGradient>
+        <linearGradient id="athlix-training-shorts" x1="184" y1="144" x2="218" y2="164" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#394047" />
+          <stop offset="1" stopColor="#191d21" />
+        </linearGradient>
       </defs>
       <rect width="420" height="280" rx="24" fill="url(#athlix-motion-bg)" />
       <ellipse cx="210" cy="231" rx="144" ry="48" fill="url(#athlix-motion-glow)" />
@@ -92,42 +101,59 @@ function ExerciseFigure({ motion, slug }: { motion: Motion; slug: string }) {
         {slug === "nordic-eccentric-bridge" && <path d="M122 205H160V223H122ZM130 205V194M152 205V194" fill="#283039" stroke="#71717a" strokeWidth="3"/>}
         {slug === "pullup-scapular-row" && <g stroke="#9ca3af" strokeWidth="5"><path d="M112 168H315"/><path d="M128 168V228M299 168V228"/></g>}
         {slug === "wall-sprint-march-switch" && <g><path d="M365 67V231" stroke="#71717a" strokeWidth="7"/><path d="M354 76V229" stroke="#ffffff" strokeOpacity=".12" strokeWidth="2"/></g>}
-        {hasDumbbell && <g stroke="#60d9c4" strokeLinecap="round"><path d="M251 178H280" strokeWidth="5"/><path d="M250 169V187M281 169V187" strokeWidth="8"/></g>}
-        {slug === "kettlebell-swing" && <g><path d="M244 181C244 165 267 165 267 181" stroke="#60d9c4" strokeWidth="4"/><path d="M238 188Q255 173 273 188L269 207Q255 219 242 207Z" fill="#283039" stroke="#60d9c4" strokeWidth="3"/></g>}
         {slug === "medball-rotational-scoop" && <circle cx="260" cy="107" r="14" fill="#283039" stroke="#ff9b52" strokeWidth="4"/>}
-        {slug === "goblet-squat-tempo" && <g stroke="#60d9c4" strokeLinecap="round"><path d="M187 111H215" strokeWidth="4"/><path d="M188 104V118M214 104V118" strokeWidth="5"/></g>}
+        {slug === "bulgarian-split-squat" && <g><path d="M106 207H165V222H106ZM112 207V196M159 207V196" fill="#283039" stroke="#71717a" strokeWidth="3"/></g>}
 
         <g className={`exercise-athlete exercise-athlete--${motion}`}>
           <g className="exercise-torso-head">
             <circle cx="202" cy="65" r="17" fill="#d8a47f" stroke="#f1c6a6" strokeWidth="2" />
             <path d="M188 61Q192 43 208 46Q220 48 219 60L214 57Q205 54 198 57L190 67Z" fill="#26252a" />
             <path d="M208 67L212 68" stroke="#3b2825" strokeWidth="2" />
-            <path d="M195 81Q201 77 208 82L222 91L229 126L216 151Q201 158 184 149L177 124L182 96Z" fill="#30363b" stroke="#16191d" strokeWidth="3" />
+            <path d="M195 81Q201 77 208 82L222 91L229 126L216 151Q201 158 184 149L177 124L182 96Z" fill="url(#athlix-training-top)" stroke="#16191d" strokeWidth="3" />
             <path d="M198 89L199 142" stroke="#C6FF3D" strokeOpacity=".8" strokeWidth="4" />
-            <path d="M186 143Q201 148 218 142L225 158Q207 167 181 158Z" fill="#22262b" stroke="#151719" strokeWidth="3" />
+            <path d="M186 143Q201 148 218 142L225 158Q207 167 181 158Z" fill="url(#athlix-training-shorts)" stroke="#151719" strokeWidth="3" />
+            <path d="M181 120Q201 128 226 120" stroke="#ffffff" strokeOpacity=".1" strokeWidth="2" />
           </g>
           <g className="exercise-arm exercise-arm--left">
-            <path d="M194 96L172 117" stroke="#30363b" strokeWidth="15" />
-            <path d="M172 117L165 142" stroke="#d8a47f" strokeWidth="9" />
-            <circle cx="172" cy="117" r="5" fill="#c78f6d" stroke="none" />
-            <circle cx="165" cy="142" r="6" fill="#d8a47f" stroke="none" />
+            {slug === "goblet-squat-tempo" ? (
+              <><path d="M194 96L184 110" stroke="#30363b" strokeWidth="15"/><path d="M184 110L193 117" stroke="#d8a47f" strokeWidth="9"/><circle cx="193" cy="117" r="5" fill="#d8a47f" stroke="none"/></>
+            ) : (
+              <><path d="M194 96L172 117" stroke="#30363b" strokeWidth="15"/><path d="M172 117L165 142" stroke="#d8a47f" strokeWidth="9"/><circle cx="172" cy="117" r="5" fill="#c78f6d" stroke="none"/><circle cx="165" cy="142" r="6" fill="#d8a47f" stroke="none"/></>
+            )}
           </g>
           <g className="exercise-arm exercise-arm--right">
-            <path d="M207 96L231 116" stroke="#30363b" strokeWidth="15" />
-            <path d="M231 116L239 141" stroke="#d8a47f" strokeWidth="9" />
-            <circle cx="231" cy="116" r="5" fill="#c78f6d" stroke="none" />
-            <circle cx="239" cy="141" r="6" fill="#d8a47f" stroke="none" />
+            {slug === "goblet-squat-tempo" ? (
+              <><path d="M207 96L218 110" stroke="#30363b" strokeWidth="15"/><path d="M218 110L209 117" stroke="#d8a47f" strokeWidth="9"/><circle cx="209" cy="117" r="5" fill="#d8a47f" stroke="none"/></>
+            ) : (
+              <><path d="M207 96L231 116" stroke="#30363b" strokeWidth="15"/><path d="M231 116L239 141" stroke="#d8a47f" strokeWidth="9"/><circle cx="231" cy="116" r="5" fill="#c78f6d" stroke="none"/><circle cx="239" cy="141" r="6" fill="#d8a47f" stroke="none"/></>
+            )}
+            {hasHandWeight && slug !== "kettlebell-swing-hinge" && (
+              <g className="exercise-held-weight" stroke="#60d9c4" strokeLinecap="round">
+                <path d="M232 151H250" strokeWidth="4"/><path d="M232 145V157M250 145V157" strokeWidth="6"/>
+              </g>
+            )}
+            {slug === "kettlebell-swing-hinge" && (
+              <g className="exercise-held-weight">
+                <path d="M229 146C229 134 249 134 249 146" stroke="#60d9c4" strokeWidth="4"/>
+                <path d="M225 152Q239 142 253 152L249 169Q239 178 229 169Z" fill="#283039" stroke="#60d9c4" strokeWidth="3"/>
+              </g>
+            )}
+            {slug === "goblet-squat-tempo" && (
+              <g className="exercise-held-weight" stroke="#60d9c4" strokeLinecap="round">
+                <path d="M193 119H209" strokeWidth="4"/><path d="M193 113V125M209 113V125" strokeWidth="6"/>
+              </g>
+            )}
           </g>
           <g className="exercise-legs">
             <g className="exercise-leg exercise-leg--left">
-              <path d="M197 151L178 184" stroke="#25292f" strokeWidth="19" />
-              <path d="M178 184L187 228" stroke="#383d43" strokeWidth="14" />
+              <path d="M197 151L178 184" stroke="#25292f" strokeWidth="20" />
+              <path d="M178 184L187 228" stroke="#383d43" strokeWidth="15" />
               <path d="M187 228Q176 226 165 233Q165 238 191 238" fill="#202a30" stroke="#60d9c4" strokeWidth="3" />
               <circle cx="178" cy="184" r="5" fill="#C6FF3D" stroke="none" />
             </g>
             <g className="exercise-leg exercise-leg--right">
-              <path d="M205 151L226 184" stroke="#20242a" strokeWidth="19" />
-              <path d="M226 184L219 228" stroke="#343940" strokeWidth="14" />
+              <path d="M205 151L226 184" stroke="#20242a" strokeWidth="20" />
+              <path d="M226 184L219 228" stroke="#343940" strokeWidth="15" />
               <path d="M219 228Q230 226 242 233Q242 238 215 238" fill="#202a30" stroke="#60d9c4" strokeWidth="3" />
               <circle cx="226" cy="184" r="5" fill="#C6FF3D" stroke="none" />
             </g>
@@ -185,7 +211,7 @@ export function ExerciseTutorialPlayer({
   };
 
   return (
-    <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/10 bg-[#171719]">
+    <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/10 bg-[#171719] lg:aspect-video">
       {!started ? (
         <>
           <Image src={image} alt={name} fill className="object-cover" />

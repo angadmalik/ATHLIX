@@ -141,6 +141,11 @@ html[data-athlix-theme="forest"] [class*="bg-[#121215]"] {
   transform-origin: 201px 98px;
   animation: athlix-reach 1.8s ease-in-out infinite;
 }
+.exercise-motion-canvas.is-playing[data-motion="jump"] .exercise-legs {
+  transform-box: view-box;
+  transform-origin: 201px 146px;
+  animation: athlix-jump-legs 1.8s ease-in-out infinite;
+}
 .exercise-motion-canvas.is-playing[data-motion="lateral"] .exercise-athlete,
 .exercise-motion-canvas.is-playing[data-motion="shuttle"] .exercise-athlete {
   animation: athlix-side-step 2.1s ease-in-out infinite;
@@ -156,11 +161,31 @@ html[data-athlix-theme="forest"] [class*="bg-[#121215]"] {
   transform-origin: 201px 146px;
   animation: athlix-squat 3.2s ease-in-out infinite;
 }
+.exercise-motion-canvas.is-playing[data-motion="squat"] .exercise-legs {
+  transform-box: view-box;
+  transform-origin: 201px 146px;
+  animation: athlix-knee-bend 3.2s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="lunge"] .exercise-legs {
+  transform-box: view-box;
+  transform-origin: 201px 146px;
+  animation: athlix-split-stance 3.2s ease-in-out infinite;
+}
 .exercise-motion-canvas.is-playing[data-motion="hinge"] .exercise-torso-head,
 .exercise-motion-canvas.is-playing[data-motion="swing"] .exercise-torso-head {
   transform-box: view-box;
   transform-origin: 201px 146px;
   animation: athlix-hip-hinge 2.8s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="hinge"] .exercise-arm--right {
+  transform-box: view-box;
+  transform-origin: 207px 96px;
+  animation: athlix-hinge-arm 2.8s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="hinge"] .exercise-leg--right {
+  transform-box: view-box;
+  transform-origin: 205px 151px;
+  animation: athlix-balance-leg 2.8s ease-in-out infinite;
 }
 .exercise-motion-canvas.is-playing[data-motion="stretch"] .exercise-arm--left,
 .exercise-motion-canvas.is-playing[data-motion="band"] .exercise-arm--left {
@@ -253,6 +278,11 @@ html[data-athlix-theme="forest"] [class*="bg-[#121215]"] {
   28%, 58% { transform: rotate(-30deg); }
   48% { transform: rotate(-50deg); }
 }
+@keyframes athlix-jump-legs {
+  0%, 12%, 64%, 100% { transform: translateY(0) scaleY(1); }
+  28% { transform: translateY(5px) scaleY(.9); }
+  48%, 58% { transform: translateY(-8px) scaleY(.86); }
+}
 @keyframes athlix-side-step {
   0%, 100% { transform: translateX(-18px); }
   50% { transform: translateX(24px); }
@@ -265,9 +295,25 @@ html[data-athlix-theme="forest"] [class*="bg-[#121215]"] {
   0%, 100% { transform: translateY(0) scaleY(1); }
   45%, 62% { transform: translateY(19px) scaleY(.9); }
 }
+@keyframes athlix-knee-bend {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  45%, 62% { transform: translateY(9px) scaleY(.9); }
+}
+@keyframes athlix-split-stance {
+  0%, 100% { transform: translateX(0) scaleX(1); }
+  45%, 62% { transform: translateX(-10px) scaleX(1.08); }
+}
 @keyframes athlix-hip-hinge {
   0%, 100% { transform: rotate(0); }
   42%, 58% { transform: rotate(25deg); }
+}
+@keyframes athlix-hinge-arm {
+  0%, 100% { transform: rotate(0); }
+  45%, 62% { transform: rotate(28deg); }
+}
+@keyframes athlix-balance-leg {
+  0%, 100% { transform: rotate(0); }
+  45%, 62% { transform: rotate(24deg); }
 }
 @keyframes athlix-open-arm {
   0%, 100% { transform: rotate(0); }

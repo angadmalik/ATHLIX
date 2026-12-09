@@ -34,7 +34,7 @@ export default async function ExerciseDetailPage({
     <div className="flex min-h-screen flex-col bg-[#0B0B0D]">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-12 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-12 sm:px-6 lg:px-8">
         <Link
           href="/exercises"
           className="inline-flex items-center gap-2 text-sm text-zinc-400 transition hover:text-[#C6FF3D]"
@@ -45,7 +45,7 @@ export default async function ExerciseDetailPage({
 
         {/* Top Summary & Visual Demo */}
         <div className="mt-6 grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-7">
             <ExerciseTutorialPlayer
               name={exercise.name}
               slug={exercise.slug}
@@ -56,7 +56,7 @@ export default async function ExerciseDetailPage({
             />
           </div>
 
-          <div className="space-y-5 lg:col-span-6">
+          <div className="space-y-5 lg:col-span-5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-[#C6FF3D]/15 px-3 py-1 font-mono text-xs uppercase text-[#C6FF3D]">
                 {exercise.type}
