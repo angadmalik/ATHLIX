@@ -1,13 +1,10 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
   AlertTriangle,
   ArrowLeft,
-  ArrowUpRight,
   CheckCircle2,
   Dumbbell,
-  Play,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
@@ -15,6 +12,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { EXERCISES_DATA, getExerciseBySlug } from "@/data/exercises";
 import { MUSCLE_GROUP_LABELS } from "@/data/sports";
+import { ExerciseTutorialPlayer } from "@/components/exercises/ExerciseTutorialPlayer";
 
 export async function generateStaticParams() {
   return EXERCISES_DATA.map((exercise) => ({ exercise: exercise.slug }));
@@ -48,42 +46,11 @@ export default async function ExerciseDetailPage({
         {/* Top Summary & Visual Demo */}
         <div className="mt-6 grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/10 bg-[#171719]">
-              <Image
-                src={exercise.image}
-                alt={exercise.name}
-                fill
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0D]/85 via-transparent to-transparent" />
-              <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between rounded-2xl border border-white/15 bg-[#0B0B0D]/80 px-4 py-3 backdrop-blur-md">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#C6FF3D] text-[#0B0B0D]">
-                    <Play className="h-4 w-4 fill-current" />
-                  </span>
-                  <div>
-                    <p className="font-mono text-xs font-semibold text-white">
-                      Video tutorials
-                    </p>
-                    <p className="text-[11px] text-zinc-400">
-                      Search for this exercise below
-                    </p>
-                  </div>
-                </div>
-                <span className="font-mono text-xs text-[#C6FF3D]">YouTube</span>
-              </div>
-            </div>
-            <a
-              href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${exercise.name} exercise tutorial proper form`)}`}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#C6FF3D] px-4 py-2.5 text-sm font-bold text-[#0B0B0D] transition hover:bg-[#d4ff6a]"
-            >
-              <Play className="h-4 w-4 fill-current" />
-              Watch video tutorials
-              <ArrowUpRight className="h-4 w-4" />
-              <span className="sr-only">opens in a new tab</span>
-            </a>
+            <ExerciseTutorialPlayer
+              name={exercise.name}
+              image={exercise.image}
+              videoUrl={exercise.tutorialVideoUrl}
+            />
           </div>
 
           <div className="space-y-5 lg:col-span-6">

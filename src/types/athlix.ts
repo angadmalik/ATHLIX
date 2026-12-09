@@ -87,6 +87,7 @@ export interface ExerciseItem {
   targetMuscles: MuscleGroupSlug[];
   relatedSports: (SportSlug | "everyday")[];
   image: string;
+  tutorialVideoUrl?: string;
   videoPreviewLabel: string;
   durationHint: string;
   description: string;
