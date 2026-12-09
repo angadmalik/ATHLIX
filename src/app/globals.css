@@ -105,3 +105,234 @@ html[data-athlix-theme="forest"] [class*="bg-[#121215]"] {
 ::-webkit-scrollbar-thumb:hover {
   background: #3f3f46;
 }
+
+.exercise-motion-canvas {
+  height: 100%;
+  width: 100%;
+}
+
+.exercise-motion-canvas svg {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.exercise-figure {
+  transform-box: view-box;
+  transform-origin: 201px 230px;
+}
+
+.exercise-athlete--core,
+.exercise-athlete--bridge {
+  transform-box: view-box;
+  transform-origin: 201px 146px;
+  transform: rotate(90deg) scale(.72);
+}
+
+.exercise-motion-canvas.is-paused .exercise-figure * {
+  animation-play-state: paused !important;
+}
+
+.exercise-motion-canvas.is-playing[data-motion="jump"] .exercise-athlete {
+  animation: athlix-jump 1.8s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="jump"] .exercise-arm {
+  transform-box: view-box;
+  transform-origin: 201px 98px;
+  animation: athlix-reach 1.8s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="lateral"] .exercise-athlete,
+.exercise-motion-canvas.is-playing[data-motion="shuttle"] .exercise-athlete {
+  animation: athlix-side-step 2.1s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="lateral"] .exercise-legs {
+  transform-box: view-box;
+  transform-origin: 201px 146px;
+  animation: athlix-skater-legs 2.1s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="squat"] .exercise-athlete,
+.exercise-motion-canvas.is-playing[data-motion="lunge"] .exercise-athlete {
+  transform-box: view-box;
+  transform-origin: 201px 146px;
+  animation: athlix-squat 3.2s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="hinge"] .exercise-torso-head,
+.exercise-motion-canvas.is-playing[data-motion="swing"] .exercise-torso-head {
+  transform-box: view-box;
+  transform-origin: 201px 146px;
+  animation: athlix-hip-hinge 2.8s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="stretch"] .exercise-arm--left,
+.exercise-motion-canvas.is-playing[data-motion="band"] .exercise-arm--left {
+  transform-box: view-box;
+  transform-origin: 194px 96px;
+  animation: athlix-open-arm 2.8s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="stretch"] .exercise-arm--right,
+.exercise-motion-canvas.is-playing[data-motion="band"] .exercise-arm--right {
+  transform-box: view-box;
+  transform-origin: 207px 96px;
+  animation: athlix-open-arm-right 2.8s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="stretch"] .exercise-arm--left {
+  animation-name: athlix-overhead-left;
+}
+.exercise-motion-canvas.is-playing[data-motion="stretch"] .exercise-arm--right {
+  animation-name: athlix-overhead-right;
+}
+.exercise-motion-canvas.is-playing[data-motion="sprint"] .exercise-arm--left,
+.exercise-motion-canvas.is-playing[data-motion="shuttle"] .exercise-arm--left {
+  transform-box: view-box;
+  transform-origin: 194px 96px;
+  animation: athlix-run-arm 0.72s ease-in-out infinite alternate;
+}
+.exercise-motion-canvas.is-playing[data-motion="sprint"] .exercise-arm--right,
+.exercise-motion-canvas.is-playing[data-motion="shuttle"] .exercise-arm--right {
+  transform-box: view-box;
+  transform-origin: 207px 96px;
+  animation: athlix-run-arm-reverse 0.72s ease-in-out infinite alternate;
+}
+.exercise-motion-canvas.is-playing[data-motion="sprint"] .exercise-legs,
+.exercise-motion-canvas.is-playing[data-motion="shuttle"] .exercise-legs {
+  transform-box: view-box;
+  transform-origin: 201px 146px;
+  animation: athlix-run-legs 0.72s ease-in-out infinite alternate;
+}
+.exercise-motion-canvas.is-playing[data-motion="pogo"] .exercise-athlete {
+  animation: athlix-pogo 0.56s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="bridge"] .exercise-athlete {
+  transform-box: view-box;
+  transform-origin: 201px 146px;
+  animation: athlix-bridge 2.6s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="rotation"] .exercise-torso-head {
+  transform-box: view-box;
+  transform-origin: 201px 146px;
+  animation: athlix-rotate 2s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="press"] .exercise-arm--right {
+  transform-box: view-box;
+  transform-origin: 207px 96px;
+  animation: athlix-press 2s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="swing"] .exercise-arm {
+  transform-box: view-box;
+  transform-origin: 201px 98px;
+  animation: athlix-swing-arms 2.8s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="core"] .exercise-legs {
+  transform-box: view-box;
+  transform-origin: 201px 146px;
+  animation: athlix-core-legs 2s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="hip"] .exercise-legs {
+  transform-box: view-box;
+  transform-origin: 201px 146px;
+  animation: athlix-hip-switch 2.4s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="row"] .exercise-arm {
+  transform-box: view-box;
+  transform-origin: 201px 98px;
+  animation: athlix-row 2s ease-in-out infinite;
+}
+.exercise-motion-canvas.is-playing[data-motion="row"] .exercise-torso-head {
+  transform-box: view-box;
+  transform-origin: 201px 146px;
+  animation: athlix-hip-hinge 2s ease-in-out infinite;
+}
+
+@keyframes athlix-jump {
+  0%, 12%, 64%, 100% { transform: translateY(0) scaleY(1); }
+  28% { transform: translateY(14px) scaleY(.94); }
+  48% { transform: translateY(-42px) scaleY(1.04); }
+  58% { transform: translateY(-34px) scaleY(1); }
+}
+@keyframes athlix-reach {
+  0%, 12%, 64%, 100% { transform: rotate(0); }
+  28%, 58% { transform: rotate(-30deg); }
+  48% { transform: rotate(-50deg); }
+}
+@keyframes athlix-side-step {
+  0%, 100% { transform: translateX(-18px); }
+  50% { transform: translateX(24px); }
+}
+@keyframes athlix-skater-legs {
+  0%, 100% { transform: rotate(-10deg) scaleX(.95); }
+  50% { transform: rotate(12deg) scaleX(1.08); }
+}
+@keyframes athlix-squat {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  45%, 62% { transform: translateY(19px) scaleY(.9); }
+}
+@keyframes athlix-hip-hinge {
+  0%, 100% { transform: rotate(0); }
+  42%, 58% { transform: rotate(25deg); }
+}
+@keyframes athlix-open-arm {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(-38deg); }
+}
+@keyframes athlix-open-arm-right {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(38deg); }
+}
+@keyframes athlix-overhead-left {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(148deg); }
+}
+@keyframes athlix-overhead-right {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(-145deg); }
+}
+@keyframes athlix-run-arm {
+  from { transform: rotate(-32deg); }
+  to { transform: rotate(30deg); }
+}
+@keyframes athlix-run-arm-reverse {
+  from { transform: rotate(30deg); }
+  to { transform: rotate(-32deg); }
+}
+@keyframes athlix-run-legs {
+  from { transform: rotate(-16deg); }
+  to { transform: rotate(18deg); }
+}
+@keyframes athlix-pogo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+@keyframes athlix-bridge {
+  0%, 100% { transform: rotate(90deg) scale(.72) translateY(0); }
+  50% { transform: rotate(90deg) scale(.72) translateY(-22px); }
+}
+@keyframes athlix-rotate {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(-16deg); }
+}
+@keyframes athlix-press {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(42deg); }
+}
+@keyframes athlix-swing-arms {
+  0%, 100% { transform: rotate(-12deg); }
+  42% { transform: rotate(22deg); }
+  68% { transform: rotate(-46deg); }
+}
+@keyframes athlix-core-legs {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(-22deg); }
+}
+@keyframes athlix-hip-switch {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(18deg); }
+}
+@keyframes athlix-row {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(-34deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exercise-motion-canvas.is-playing .exercise-figure * {
+    animation-duration: 8s !important;
+  }
+}

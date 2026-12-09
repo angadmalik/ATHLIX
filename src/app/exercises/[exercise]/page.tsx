@@ -48,8 +48,11 @@ export default async function ExerciseDetailPage({
           <div className="lg:col-span-6">
             <ExerciseTutorialPlayer
               name={exercise.name}
+              slug={exercise.slug}
               image={exercise.image}
               videoUrl={exercise.tutorialVideoUrl}
+              instructions={exercise.instructions}
+              coachingCue={exercise.coachingCue}
             />
           </div>
 
