@@ -1,4 +1,5 @@
 export type TrainingMode = "athlete" | "everyday";
+export type BackgroundTheme = "arena" | "ocean" | "forest";
 
 export type ExperienceLevel = "beginner" | "intermediate" | "advanced";
 
@@ -180,6 +181,7 @@ export interface UserProfileData {
   readinessLevel: "building" | "steady" | "high";
   jointFriendlyPreference: boolean;
   functionalPreferences: string[];
+  backgroundTheme: BackgroundTheme;
   updatedAt?: string;
 }
 

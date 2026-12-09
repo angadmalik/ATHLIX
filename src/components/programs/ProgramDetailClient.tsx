@@ -2,13 +2,13 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Clock, Sparkles } from "lucide-react";
+import { CheckCircle2, Clock, RotateCcw, Sparkles } from "lucide-react";
 import { useAthlix } from "@/components/providers/AuthProvider";
 import { getExerciseBySlug } from "@/data/exercises";
 import type { GeneratedPlan, TrainingProgram } from "@/types/athlix";
 
 export function ProgramDetailClient({ program }: { program: TrainingProgram }) {
-  const { state, setActivePlan, logWorkout } = useAthlix();
+  const { state, setActivePlan, logWorkout, undoWorkout } = useAthlix();
   const [activated, setActivated] = useState(false);
 
   const handleActivate = async () => {
@@ -56,6 +56,9 @@ export function ProgramDetailClient({ program }: { program: TrainingProgram }) {
           const isLogged = state.completedDayKeys.includes(
             `${program.slug}:${day.dayNumber}`
           );
+          const dayLog = state.workoutLogs.find(
+            (log) => log.programSlug === program.slug && log.dayNumber === day.dayNumber
+          );
           return (
             <div key={day.dayNumber} className="card-surface p-6">
               <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-4 sm:flex-row sm:items-center">
@@ -87,9 +90,7 @@ export function ProgramDetailClient({ program }: { program: TrainingProgram }) {
                   </span>
                   <button
                     type="button"
-                    disabled={isLogged}
-                    onClick={() =>
-                      logWorkout({
+                    onClick={() => dayLog ? void undoWorkout(dayLog.id) : void logWorkout({
                         programSlug: program.slug,
                         programTitle: program.title,
                         dayNumber: day.dayNumber,
@@ -99,16 +100,15 @@ export function ProgramDetailClient({ program }: { program: TrainingProgram }) {
                         completedExercises: day.exercises.length,
                         totalExercises: day.exercises.length,
                         rpe: day.isRecoveryDay ? 4 : 7,
-                      })
-                    }
+                      })}
                     className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
                       isLogged
                         ? "border border-emerald-400/30 bg-emerald-400/15 text-emerald-300"
                         : "bg-[#C6FF3D] text-[#0B0B0D] hover:bg-[#d4ff6a]"
                     }`}
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                    {isLogged ? "Completed" : "Log Workout"}
+                    {isLogged ? <RotateCcw className="h-3.5 w-3.5" /> : <CheckCircle2 className="h-3.5 w-3.5" />}
+                    {isLogged ? "Undo completion" : "Log Workout"}
                   </button>
                 </div>
               </div>

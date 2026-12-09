@@ -14,6 +14,7 @@ import {
   RefreshCw,
   ShieldCheck,
   Sparkles,
+  RotateCcw,
 } from "lucide-react";
 import { ModeToggle } from "@/components/ui/ModeToggle";
 import { useAthlix } from "@/components/providers/AuthProvider";
@@ -52,7 +53,7 @@ const EVERYDAY_GOALS: PerformanceGoalSlug[] = [
 
 export function PlanBuilderClient() {
   const searchParams = useSearchParams();
-  const { state, setActivePlan, logWorkout } = useAthlix();
+  const { state, setActivePlan, logWorkout, undoWorkout } = useAthlix();
 
   const paramMode = searchParams.get("mode") as TrainingMode | null;
   const paramSport = searchParams.get("sport") as SportSlug | null;
@@ -192,6 +193,9 @@ export function PlanBuilderClient() {
 
   const isSelectedDayLogged = state.completedDayKeys.includes(
     `${generatedPlan.id}:${selectedDay.dayNumber}`
+  );
+  const selectedDayLog = state.workoutLogs.find(
+    (log) => log.programSlug === generatedPlan.id && log.dayNumber === selectedDay.dayNumber
   );
 
   const handleCompleteSelectedDay = async () => {
@@ -489,16 +493,15 @@ export function PlanBuilderClient() {
                   </span>
                   <button
                     type="button"
-                    onClick={handleCompleteSelectedDay}
-                    disabled={isSelectedDayLogged}
-                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                    onClick={() => selectedDayLog ? void undoWorkout(selectedDayLog.id) : void handleCompleteSelectedDay()}
+                    className={`inline-flex min-h-10 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                       isSelectedDayLogged
                         ? "border border-emerald-400/30 bg-emerald-400/15 text-emerald-300"
                         : "bg-[#C6FF3D] text-[#0B0B0D] hover:bg-[#d4ff6a]"
                     }`}
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                    {isSelectedDayLogged ? "Logged" : "Mark Complete"}
+                    {isSelectedDayLogged ? <RotateCcw className="h-3.5 w-3.5" /> : <CheckCircle2 className="h-3.5 w-3.5" />}
+                    {isSelectedDayLogged ? "Undo completion" : "Mark Complete"}
                   </button>
                 </div>
               </div>

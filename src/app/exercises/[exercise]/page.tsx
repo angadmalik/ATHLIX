@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import {
   AlertTriangle,
   ArrowLeft,
+  ArrowUpRight,
   CheckCircle2,
   Dumbbell,
   Play,
@@ -62,18 +63,27 @@ export default async function ExerciseDetailPage({
                   </span>
                   <div>
                     <p className="font-mono text-xs font-semibold text-white">
-                      {exercise.videoPreviewLabel}
+                      Video tutorials
                     </p>
                     <p className="text-[11px] text-zinc-400">
-                      Supabase Storage video demonstration placeholder
+                      Search for this exercise below
                     </p>
                   </div>
                 </div>
-                <span className="font-mono text-xs text-[#C6FF3D]">
-                  {exercise.durationHint}
-                </span>
+                <span className="font-mono text-xs text-[#C6FF3D]">YouTube</span>
               </div>
             </div>
+            <a
+              href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${exercise.name} exercise tutorial proper form`)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#C6FF3D] px-4 py-2.5 text-sm font-bold text-[#0B0B0D] transition hover:bg-[#d4ff6a]"
+            >
+              <Play className="h-4 w-4 fill-current" />
+              Watch video tutorials
+              <ArrowUpRight className="h-4 w-4" />
+              <span className="sr-only">opens in a new tab</span>
+            </a>
           </div>
 
           <div className="space-y-5 lg:col-span-6">

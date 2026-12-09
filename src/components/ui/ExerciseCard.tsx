@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Dumbbell } from "lucide-react";
+import { ArrowUpRight, Dumbbell, Play } from "lucide-react";
 import type { ExerciseItem } from "@/types/athlix";
 import { MUSCLE_GROUP_LABELS } from "@/data/sports";
 
@@ -68,6 +68,10 @@ export function ExerciseCard({ exercise }: { exercise: ExerciseItem }) {
             <span className="font-mono text-zinc-300">{exercise.durationHint}</span>
           </div>
         </div>
+        <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-semibold text-[#C6FF3D]">
+          <Play className="h-3.5 w-3.5 fill-current" />
+          Step-by-step instructions & video guide
+        </span>
       </div>
     </Link>
   );

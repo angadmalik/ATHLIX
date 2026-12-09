@@ -16,6 +16,7 @@ import {
   Sparkles,
   Target,
   TrendingUp,
+  RotateCcw,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -31,7 +32,7 @@ import { getSportBySlug } from "@/data/sports";
 
 export default function DashboardPage() {
   const router = useRouter();
-  const { user, isSupabaseConfigured, isLoading, state, switchMode, logWorkout } =
+  const { user, isSupabaseConfigured, isLoading, state, switchMode, logWorkout, undoWorkout } =
     useAthlix();
 
   const todayIndex = 0; // Monday start for deterministic prerender
@@ -57,6 +58,9 @@ export default function DashboardPage() {
 
   const isDayCompleted = completedDayKeys.includes(
     `${activePlan.id}:${selectedDay.dayNumber}`
+  );
+  const selectedDayLog = workoutLogs.find(
+    (log) => log.programSlug === activePlan.id && log.dayNumber === selectedDay.dayNumber
   );
 
   const streak = useMemo(() => computeStreak(workoutLogs), [workoutLogs]);
@@ -333,14 +337,30 @@ export default function DashboardPage() {
                 </select>
               </div>
 
-              <button
-                type="button"
-                onClick={handleCompleteWorkout}
-                className="glow-lime inline-flex items-center justify-center gap-2 rounded-xl bg-[#C6FF3D] px-5 py-2.5 text-sm font-bold text-[#0B0B0D] transition hover:bg-[#d4ff6a]"
-              >
-                <CheckCircle2 className="h-4 w-4" />
-                {isDayCompleted ? "Log Another Completion" : "Complete & Log Session"}
-              </button>
+              {isDayCompleted && selectedDayLog ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    void undoWorkout(selectedDayLog.id);
+                    setCheckedExercises((prev) => Object.fromEntries(
+                      Object.entries(prev).filter(([key]) => !key.startsWith(`${selectedDay.dayNumber}:`))
+                    ));
+                  }}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-amber-300/30 bg-amber-300/10 px-5 py-2.5 text-sm font-semibold text-amber-200 transition hover:bg-amber-300/15"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                  Undo completion
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleCompleteWorkout}
+                  className="glow-lime inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#C6FF3D] px-5 py-2.5 text-sm font-bold text-[#0B0B0D] transition hover:bg-[#d4ff6a]"
+                >
+                  <CheckCircle2 className="h-4 w-4" />
+                  Complete & Log Session
+                </button>
+              )}
             </div>
           </div>
 

@@ -23,6 +23,7 @@ export const DEFAULT_PROFILE: UserProfileData = {
   readinessLevel: "steady",
   jointFriendlyPreference: false,
   functionalPreferences: ["Dynamic warm-ups", "Structured recovery days"],
+  backgroundTheme: "arena",
 };
 
 export interface AthlixClientState {

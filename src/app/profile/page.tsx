@@ -11,7 +11,7 @@ import { useAthlix } from "@/components/providers/AuthProvider";
 import { computeOptionalContextualBmi } from "@/lib/athlix-store";
 import { EQUIPMENT_OPTIONS } from "@/data/fitness";
 import { SPORTS_DATA } from "@/data/sports";
-import type { EquipmentId, ExperienceLevel, SportSlug, UserProfileData } from "@/types/athlix";
+import type { BackgroundTheme, EquipmentId, ExperienceLevel, SportSlug, UserProfileData } from "@/types/athlix";
 
 function ProfileEditorForm({
   initialProfile,
@@ -33,6 +33,9 @@ function ProfileEditorForm({
   );
   const [equipment, setEquipment] = useState<EquipmentId[]>(
     initialProfile.availableEquipment
+  );
+  const [backgroundTheme, setBackgroundTheme] = useState<BackgroundTheme>(
+    initialProfile.backgroundTheme ?? "arena"
   );
   const [savedNotice, setSavedNotice] = useState(false);
 
@@ -57,6 +60,7 @@ function ProfileEditorForm({
       experienceLevel,
       weeklyAvailability,
       availableEquipment: equipment,
+      backgroundTheme,
     });
     setSavedNotice(true);
     setTimeout(() => setSavedNotice(false), 3000);
@@ -239,6 +243,37 @@ function ProfileEditorForm({
           </div>
         </div>
       </div>
+
+      <section className="card-surface mt-6 space-y-4 p-6" aria-labelledby="background-theme-heading">
+        <div>
+          <h2 id="background-theme-heading" className="font-[family-name:var(--font-display)] text-lg font-bold text-white">
+            Choose your background
+          </h2>
+          <p className="mt-1 text-sm text-zinc-400">Pick a color theme that feels comfortable. Your choice is saved with your profile.</p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {([
+            { id: "arena", label: "Arena Black", swatch: "#0B0B0D" },
+            { id: "ocean", label: "Ocean Blue", swatch: "#081522" },
+            { id: "forest", label: "Forest Green", swatch: "#0B1711" },
+          ] as const).map((theme) => (
+            <button
+              key={theme.id}
+              type="button"
+              aria-pressed={backgroundTheme === theme.id}
+              onClick={() => {
+                setBackgroundTheme(theme.id);
+                document.documentElement.dataset.athlixTheme = theme.id;
+              }}
+              className={`flex min-h-14 items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm font-medium transition ${backgroundTheme === theme.id ? "border-[#C6FF3D] bg-[#C6FF3D]/10 text-white" : "border-white/10 bg-[#121215] text-zinc-300 hover:border-white/25"}`}
+            >
+              <span className="h-7 w-7 rounded-full border border-white/20" style={{ backgroundColor: theme.swatch }} />
+              {theme.label}
+              {backgroundTheme === theme.id && <span className="ml-auto text-xs text-[#C6FF3D]">Selected</span>}
+            </button>
+          ))}
+        </div>
+      </section>
 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link

@@ -11,7 +11,7 @@ import {
   loadLocalState,
   saveLocalState,
 } from "@/lib/athlix-store";
-import type { GeneratedPlan, TrainingMode, UserProfileData, WorkoutLogEntry } from "@/types/athlix";
+import type { BackgroundTheme, GeneratedPlan, TrainingMode, UserProfileData, WorkoutLogEntry } from "@/types/athlix";
 
 interface AuthContextValue {
   user: User | null;
@@ -22,6 +22,7 @@ interface AuthContextValue {
   updateProfile: (patch: Partial<UserProfileData>, regeneratePlan?: boolean) => Promise<void>;
   setActivePlan: (plan: GeneratedPlan) => Promise<void>;
   logWorkout: (entry: Omit<WorkoutLogEntry, "id" | "completedAt">) => Promise<void>;
+  undoWorkout: (logId: string) => Promise<void>;
   signOut: () => Promise<void>;
   refreshFromServer: () => Promise<void>;
 }
@@ -61,6 +62,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           const mergedProfile: UserProfileData = {
             ...loadLocalState().profile,
             ...data.profile,
+            backgroundTheme:
+              data.profile?.backgroundTheme ??
+              (authUser.user_metadata?.background_theme as BackgroundTheme | undefined) ??
+              loadLocalState().profile.backgroundTheme ??
+              "arena",
             email: authUser.email,
             fullName:
               data.profile?.fullName ||
@@ -72,7 +78,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           const nextState: AthlixClientState = {
             profile: mergedProfile,
             activePlan,
-            completedDayKeys: data.completedDayKeys ?? [],
+            completedDayKeys: data.completedDayKeys?.length
+              ? data.completedDayKeys
+              : (data.workoutLogs ?? []).map(
+                  (log: WorkoutLogEntry) => `${log.programSlug}:${log.dayNumber}`
+                ),
             workoutLogs: data.workoutLogs ?? [],
           };
           setState(nextState);
@@ -123,6 +133,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, [isConfigured, refreshFromServer]);
 
+  useEffect(() => {
+    document.documentElement.dataset.athlixTheme = state.profile.backgroundTheme ?? "arena";
+  }, [state.profile.backgroundTheme]);
+
   const persistState = useCallback((next: AthlixClientState) => {
     setState(next);
     saveLocalState(next);
@@ -152,6 +166,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ profile: nextProfile, activePlan: nextPlan }),
         }).catch(() => undefined);
+        if (patch.backgroundTheme) {
+          const supabase = createBrowserSupabaseClient();
+          await supabase?.auth
+            .updateUser({ data: { background_theme: patch.backgroundTheme } })
+            .catch(() => undefined);
+        }
       }
     },
     [isConfigured, persistState, state, user]
@@ -225,10 +245,52 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       persistState(nextState);
 
       if (isConfigured && user) {
-        await fetch("/api/workouts/log", {
+        const response = await fetch("/api/workouts/log", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(created),
+        }).catch(() => null);
+        if (response?.ok) {
+          const result = await response.json().catch(() => null);
+          const serverId = result?.log?.id as string | undefined;
+          if (serverId) {
+            persistState({
+              ...nextState,
+              workoutLogs: nextState.workoutLogs.map((log) =>
+                log.id === created.id ? { ...log, id: serverId } : log
+              ),
+            });
+          }
+        }
+      }
+    },
+    [isConfigured, persistState, state, user]
+  );
+
+  const undoWorkout = useCallback(
+    async (logId: string) => {
+      const removed = state.workoutLogs.find((log) => log.id === logId);
+      if (!removed) return;
+      const stillLoggedForDay = state.workoutLogs.some(
+        (log) => log.id !== logId && log.programSlug === removed.programSlug && log.dayNumber === removed.dayNumber
+      );
+      const keysToRemove = [
+        `${state.activePlan.id}:${removed.dayNumber}`,
+        `${removed.programSlug}:${removed.dayNumber}`,
+      ];
+      const nextState: AthlixClientState = {
+        ...state,
+        completedDayKeys: stillLoggedForDay
+          ? state.completedDayKeys
+          : state.completedDayKeys.filter((key) => !keysToRemove.includes(key)),
+        workoutLogs: state.workoutLogs.filter((log) => log.id !== logId),
+      };
+      persistState(nextState);
+      if (isConfigured && user) {
+        await fetch("/api/workouts/log", {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: logId }),
         }).catch(() => undefined);
       }
     },
@@ -256,6 +318,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         updateProfile,
         setActivePlan,
         logWorkout,
+        undoWorkout,
         signOut,
         refreshFromServer,
       }}

@@ -29,10 +29,36 @@ html {
 }
 
 body {
-  background-color: #0b0b0d;
+  background-color: var(--bg-primary);
   color: #ffffff;
   font-family: var(--font-sans);
   overflow-x: hidden;
+}
+
+html[data-athlix-theme="ocean"] {
+  --bg-primary: #081522;
+  --bg-secondary: #102336;
+  --bg-elevated: #183249;
+}
+
+html[data-athlix-theme="forest"] {
+  --bg-primary: #0b1711;
+  --bg-secondary: #14251b;
+  --bg-elevated: #1e3427;
+}
+
+html[data-athlix-theme="ocean"] body,
+html[data-athlix-theme="forest"] body {
+  background-color: var(--bg-primary);
+}
+
+html[data-athlix-theme="ocean"] [class*="bg-[#0B0B0D]"],
+html[data-athlix-theme="ocean"] [class*="bg-[#171719]"],
+html[data-athlix-theme="ocean"] [class*="bg-[#121215]"],
+html[data-athlix-theme="forest"] [class*="bg-[#0B0B0D]"],
+html[data-athlix-theme="forest"] [class*="bg-[#171719]"],
+html[data-athlix-theme="forest"] [class*="bg-[#121215]"] {
+  background-color: var(--bg-secondary);
 }
 
 /* Subtle grid texture for SportsTech lab surfaces */
@@ -48,7 +74,7 @@ body {
 }
 
 .card-surface {
-  background-color: #171719;
+  background-color: var(--bg-secondary);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1.25rem;
   transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
