@@ -181,7 +181,7 @@ export async function generateImage(prompt: string): Promise<string[]> {
       throw new ImagineArtError(result.data?.message || "ImagineArt could not generate this image.", 502);
     }
     if (status === "completed") {
-      const urls = (result.data.images ?? [])
+      const urls = (result.data?.images ?? [])
         .map((image) => (typeof image === "string" ? image : image.url))
         .filter(Boolean);
       if (urls.length === 0) {

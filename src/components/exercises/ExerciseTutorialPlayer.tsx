@@ -46,10 +46,14 @@ const MOTION_BY_EXERCISE: Record<string, Motion> = {
   "pullup-scapular-row": "row",
 };
 
-function ExerciseFigure({ motion }: { motion: Motion }) {
+function ExerciseFigure({ motion, slug }: { motion: Motion; slug: string }) {
   const isJump = motion === "jump";
   const isLunge = motion === "lateral" || motion === "lunge" || motion === "shuttle";
   const isBand = motion === "band" || motion === "press" || motion === "row";
+  const hasCones = ["split-step-shuttle-reaction", "tempo-interval-shuttle", "multi-angle-badminton-lunge"].includes(slug);
+  const hasBox = slug === "countermovement-box-jump" || slug === "depth-drop-landing";
+  const hasDumbbell = ["goblet-squat-tempo", "single-leg-rdl", "bulgarian-split-squat"].includes(slug);
+  const hasMat = ["worlds-greatest-stretch", "nordic-eccentric-bridge", "dead-bug-core-brace", "hip-90-90-switch"].includes(slug);
 
   return (
     <svg
@@ -74,45 +78,57 @@ function ExerciseFigure({ motion }: { motion: Motion }) {
       <path d="M0 231H420" stroke="#ffffff" strokeOpacity=".12" />
       <path d="M64 251H356" stroke="#C6FF3D" strokeOpacity=".2" strokeDasharray="4 8" />
       <g className={`exercise-figure exercise-figure--${motion}`} strokeLinecap="round" strokeLinejoin="round">
-        {isJump && (
+        {hasBox && (
           <g className="exercise-prop">
             <path d="M284 229V193H350V229" fill="#24272a" stroke="#71717a" strokeWidth="3" />
-            <path d="M294 202H340" stroke="#3f4448" strokeWidth="5" />
-            <path d="M301 211H333" stroke="#101115" strokeWidth="6" />
+            <path d="M290 198H344" stroke="#3f4448" strokeWidth="5" />
+            <path d="M300 210H334" stroke="#101115" strokeWidth="7" />
+            <path d="M292 222H342" stroke="#C6FF3D" strokeOpacity=".55" strokeWidth="2" />
           </g>
         )}
-        {motion === "sprint" && <path d="M348 177V231M364 195V231M380 211V231" stroke="#C6FF3D" strokeOpacity=".45" strokeWidth="4" />}
-        {isLunge && <path d="M312 220L322 190L332 220M349 220L359 190L369 220" stroke="#C6FF3D" strokeOpacity=".55" strokeWidth="3" />}
-        {isBand && <path d="M110 107H152M110 107V229" stroke="#60d9c4" strokeWidth="3" strokeDasharray="5 5" />}
-        {motion === "swing" && <circle cx="252" cy="180" r="13" fill="#283039" stroke="#60d9c4" strokeWidth="3" />}
-        {motion === "rotation" && <circle cx="260" cy="94" r="13" fill="#283039" stroke="#60d9c4" strokeWidth="3" />}
-        {motion === "bridge" && <path d="M93 226H323" stroke="#ffffff" strokeOpacity=".15" strokeWidth="14" />}
-        {motion === "core" && <path d="M94 222H326" stroke="#ffffff" strokeOpacity=".15" strokeWidth="14" />}
+        {hasCones && <g fill="#ff9b52" stroke="#ffd2a6" strokeWidth="1.5"><path d="M69 225L80 193L91 225Z"/><path d="M340 225L351 193L362 225Z"/><path d="M350 225L361 199L372 225Z"/></g>}
+        {isBand && <g><path d="M110 107H152M110 107V229" stroke="#71717a" strokeWidth="5"/><path d="M110 107H164" stroke="#60d9c4" strokeWidth="3" strokeDasharray="5 5"/></g>}
+        {hasMat && <g><path d="M94 231H327" stroke="#232a30" strokeWidth="18"/><path d="M94 222H327" stroke="#60d9c4" strokeOpacity=".65" strokeWidth="2" strokeDasharray="6 6"/></g>}
+        {slug === "nordic-eccentric-bridge" && <path d="M122 205H160V223H122ZM130 205V194M152 205V194" fill="#283039" stroke="#71717a" strokeWidth="3"/>}
+        {slug === "pullup-scapular-row" && <g stroke="#9ca3af" strokeWidth="5"><path d="M112 168H315"/><path d="M128 168V228M299 168V228"/></g>}
+        {slug === "wall-sprint-march-switch" && <g><path d="M365 67V231" stroke="#71717a" strokeWidth="7"/><path d="M354 76V229" stroke="#ffffff" strokeOpacity=".12" strokeWidth="2"/></g>}
+        {hasDumbbell && <g stroke="#60d9c4" strokeLinecap="round"><path d="M251 178H280" strokeWidth="5"/><path d="M250 169V187M281 169V187" strokeWidth="8"/></g>}
+        {slug === "kettlebell-swing" && <g><path d="M244 181C244 165 267 165 267 181" stroke="#60d9c4" strokeWidth="4"/><path d="M238 188Q255 173 273 188L269 207Q255 219 242 207Z" fill="#283039" stroke="#60d9c4" strokeWidth="3"/></g>}
+        {slug === "medball-rotational-scoop" && <circle cx="260" cy="107" r="14" fill="#283039" stroke="#ff9b52" strokeWidth="4"/>}
+        {slug === "goblet-squat-tempo" && <g stroke="#60d9c4" strokeLinecap="round"><path d="M187 111H215" strokeWidth="4"/><path d="M188 104V118M214 104V118" strokeWidth="5"/></g>}
 
         <g className={`exercise-athlete exercise-athlete--${motion}`}>
           <g className="exercise-torso-head">
             <circle cx="202" cy="65" r="17" fill="#d8a47f" stroke="#f1c6a6" strokeWidth="2" />
-            <path d="M190 59Q199 42 216 55" stroke="#242226" strokeWidth="7" />
-            <path d="M201 84L201 148" stroke="#e4e4e7" strokeWidth="18" />
-            <path d="M201 111L201 147" stroke="#C6FF3D" strokeWidth="5" />
+            <path d="M188 61Q192 43 208 46Q220 48 219 60L214 57Q205 54 198 57L190 67Z" fill="#26252a" />
+            <path d="M208 67L212 68" stroke="#3b2825" strokeWidth="2" />
+            <path d="M195 81Q201 77 208 82L222 91L229 126L216 151Q201 158 184 149L177 124L182 96Z" fill="#30363b" stroke="#16191d" strokeWidth="3" />
+            <path d="M198 89L199 142" stroke="#C6FF3D" strokeOpacity=".8" strokeWidth="4" />
+            <path d="M186 143Q201 148 218 142L225 158Q207 167 181 158Z" fill="#22262b" stroke="#151719" strokeWidth="3" />
           </g>
           <g className="exercise-arm exercise-arm--left">
-            <path d="M194 96L172 117L165 142" stroke="#e4e4e7" strokeWidth="11" />
+            <path d="M194 96L172 117" stroke="#30363b" strokeWidth="15" />
+            <path d="M172 117L165 142" stroke="#d8a47f" strokeWidth="9" />
+            <circle cx="172" cy="117" r="5" fill="#c78f6d" stroke="none" />
             <circle cx="165" cy="142" r="6" fill="#d8a47f" stroke="none" />
           </g>
           <g className="exercise-arm exercise-arm--right">
-            <path d="M207 96L231 116L239 141" stroke="#e4e4e7" strokeWidth="11" />
+            <path d="M207 96L231 116" stroke="#30363b" strokeWidth="15" />
+            <path d="M231 116L239 141" stroke="#d8a47f" strokeWidth="9" />
+            <circle cx="231" cy="116" r="5" fill="#c78f6d" stroke="none" />
             <circle cx="239" cy="141" r="6" fill="#d8a47f" stroke="none" />
           </g>
           <g className="exercise-legs">
             <g className="exercise-leg exercise-leg--left">
-              <path d="M197 146L178 184L187 228" stroke="#d4d4d8" strokeWidth="13" />
-              <path d="M187 228L166 232" stroke="#60d9c4" strokeWidth="9" />
+              <path d="M197 151L178 184" stroke="#25292f" strokeWidth="19" />
+              <path d="M178 184L187 228" stroke="#383d43" strokeWidth="14" />
+              <path d="M187 228Q176 226 165 233Q165 238 191 238" fill="#202a30" stroke="#60d9c4" strokeWidth="3" />
               <circle cx="178" cy="184" r="5" fill="#C6FF3D" stroke="none" />
             </g>
             <g className="exercise-leg exercise-leg--right">
-              <path d="M205 146L226 184L219 228" stroke="#a1a1aa" strokeWidth="13" />
-              <path d="M219 228L241 232" stroke="#60d9c4" strokeWidth="9" />
+              <path d="M205 151L226 184" stroke="#20242a" strokeWidth="19" />
+              <path d="M226 184L219 228" stroke="#343940" strokeWidth="14" />
+              <path d="M219 228Q230 226 242 233Q242 238 215 238" fill="#202a30" stroke="#60d9c4" strokeWidth="3" />
               <circle cx="226" cy="184" r="5" fill="#C6FF3D" stroke="none" />
             </g>
           </g>
@@ -207,7 +223,7 @@ export function ExerciseTutorialPlayer({
               data-motion={motion}
               className={`exercise-motion-canvas ${playing ? "is-playing" : "is-paused"}`}
             >
-              <ExerciseFigure motion={motion} />
+              <ExerciseFigure motion={motion} slug={slug} />
             </div>
           </div>
           <div className="mt-3 rounded-2xl border border-white/10 bg-black/65 p-3 backdrop-blur sm:p-4">
